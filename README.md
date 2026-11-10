@@ -4,17 +4,17 @@ Please do let me know if you have any feedback, issues or questions about this p
 
 Made in Godot 4.7.1
 
-it is reccomended that you download this tool from the godot asset libary 
+it is recommended that you download this tool from the Godot asset library 
 
 set up:
--Install plugin from the godot asset libary via this link https://godotengine.org/asset-library/asset/5566 or in the asset store in the godot game engine
+-Install plugin from the godot asset libary via this link https://store.godotengine.org/asset/tom-moore/world-clock-manager/ or in the asset store in the godot game engine
 -Once installed got to project -> project settings -> plugins
--Then find Wolrd Clock Manager and enable it 
+-Then find World Clock Manager and enable it 
 
 Once installed:
 -add the World Clock node into the scene
 -adjust the time settings as you wish
--run the scene and then use the plugins signals and properties to intergrate into your game
+-run the scene and then use the plugins signals and properties to integrate into your game
 
 Here is some example code of a very basic setup of what the plugin offers:
 
