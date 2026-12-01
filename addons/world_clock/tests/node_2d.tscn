@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://oo04ukulfgp0"]
+
+[ext_resource type="Script" uid="uid://bivyfdp3v7pou" path="res://node_2d.gd" id="1_qg4hf"]
+[ext_resource type="Script" uid="uid://pn8dqillfaey" path="res://addons/world_clock/src/clock_ticker.gd" id="2_0ya6o"]
+[ext_resource type="Script" uid="uid://dkp7r6gmfl76h" path="res://addons/world_clock/resources/day_resource.gd" id="3_0ya6o"]
+[ext_resource type="Script" uid="uid://d0rham8yt3gru" path="res://addons/world_clock/resources/month_resource.gd" id="4_tgl7l"]
+[ext_resource type="Script" uid="uid://bglkeffsfafdm" path="res://addons/world_clock/resources/season_resource.gd" id="5_mgr27"]
+
+[sub_resource type="Resource" id="Resource_qg4hf"]
+script = ExtResource("3_0ya6o")
+day_name = "day 1"
+metadata/_custom_type_script = "uid://dkp7r6gmfl76h"
+
+[sub_resource type="Resource" id="Resource_0ya6o"]
+script = ExtResource("3_0ya6o")
+day_name = "day 1"
+metadata/_custom_type_script = "uid://dkp7r6gmfl76h"
+
+[sub_resource type="Resource" id="Resource_qy4qs"]
+script = ExtResource("3_0ya6o")
+day_name = "day 2"
+metadata/_custom_type_script = "uid://dkp7r6gmfl76h"
+
+[sub_resource type="Resource" id="Resource_tgl7l"]
+script = ExtResource("3_0ya6o")
+day_name = "day 2 "
+metadata/_custom_type_script = "uid://dkp7r6gmfl76h"
+
+[sub_resource type="Resource" id="Resource_hhx3m"]
+script = ExtResource("4_tgl7l")
+metadata/_custom_type_script = "uid://d0rham8yt3gru"
+
+[sub_resource type="Resource" id="Resource_mgr27"]
+script = ExtResource("5_mgr27")
+season_name = "season 1"
+metadata/_custom_type_script = "uid://bglkeffsfafdm"
+
+[node name="Node2D" type="Node2D" unique_id=1399572955]
+script = ExtResource("1_qg4hf")
+
+[node name="WorldClock" type="Node" parent="." unique_id=1985616948]
+script = ExtResource("2_0ya6o")
+current_day = SubResource("Resource_qg4hf")
+days_in_a_season = 2
+days = Array[ExtResource("3_0ya6o")]([SubResource("Resource_0ya6o"), SubResource("Resource_qy4qs"), SubResource("Resource_tgl7l")])
+hours_in_a_day = 5
+months = Array[ExtResource("4_tgl7l")]([SubResource("Resource_hhx3m")])
+seasons = Array[ExtResource("5_mgr27")]([SubResource("Resource_mgr27")])
+metadata/_custom_type_script = "uid://pn8dqillfaey"

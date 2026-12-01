@@ -1,75 +1,87 @@
 extends Node
 
 
+class_name _clock_ticker
+
+
+var _timer: Timer
 
 
 
 
-var timer: Timer
+signal hour_changed(hour: int )
+signal season_changed(season: Season)
+signal day_changed(day :Day)
+signal month_changed(month: Month)
 
 
-signal hour_changed(hour)
-signal season_changed(season)
-signal day_changed(day)
 
 
-enum days {monday, tuesday, wednesday, thursday, friday, saturday, sunday}
-enum seasons{winter, spring,summer, autumn }
-@export_group("Time settings")
+
 @export var hour: int = 0
 @export var hour_duration : float  = 1.0
-@export var day = days.monday
+@export var current_day: Day
 @export_range(1,365,1) var days_in_a_season: int = 1
-@export var season = seasons.winter
-var days_passed = 0
+@export var season: Season
+@export var days: Array[Day] = []
+
+
+
+@export var hours_in_a_day: int = 0
+@export var day_index: int = 0
+@export var season_index: int = 0
+@export var months: Array[Month] = []
+@export var current_month: Month
+@export var current_season: Season
+@export var seasons: Array[Season] = []
+@export var month_index: int = 0
+
+var days_into_season: int = 0
+var days_into_months: int = 0
 
 
 
 
 func _ready() -> void:
-	timer = Timer.new()
-	timer.autostart = true
-	add_child(timer)
-	timer.wait_time = hour_duration
-	timer.timeout.connect(on_timer_timeout)
-	if timer.autostart == true:
-		timer.start()
+	_timer = Timer.new()
+	
+	_timer.wait_time = hour_duration
+	_timer.timeout.connect(on_timer_timeout)
+	add_child(_timer)
+	_timer.start()
 	
 	
+		
+	if not months.is_empty():
+		current_month = months[0]
+		
+	
+		
+	if not days.is_empty():
+		current_day = days[0]
+		
+	if not seasons.is_empty():
+		current_season = seasons[0]
+		
+		
 	
 	
-
 	
 	
 func on_timer_timeout():
-	if hour == 23:
-			days_passed += 1
-			hour = 0
-			day = (day + 1 ) % days.size()
-			day_changed.emit(day)
-			
-	else:
-		hour += 1
-		
-	hour_changed.emit(hour)
-		
-		
-		
-			
 	
-	if days_passed >= days_in_a_season:
-		season = (season + 1) % seasons.size()
-		season_changed.emit(season)
-		days_passed= 0 
-		
+	_advance_hour()
+	_advance_season()
+	_advance_month()
+	
 	
 		
 	
 func set_hour(hour_set: int):
-	if hour_set <=23 and hour_set >=0:
+	if hour_set >=0 and hour_set <=23:
 		hour = hour_set
 	else: 
-		push_error("Invalid hour must be inbetween 0 and 23")
+		push_error("Invalid hour must be between 0 and 23")
 	
 	
 	
@@ -78,8 +90,8 @@ func change_day(day_changed_to: int) -> void:
 		push_error("Invalid day value: %s" % day_changed_to)
 		return
 
-	day = day_changed_to
-	day_changed.emit(day)
+	current_day = days[day_changed_to]
+	day_changed.emit(days[day_index])
 			
 			
 func change_season(season_changed_to: int) -> void:
@@ -87,38 +99,86 @@ func change_season(season_changed_to: int) -> void:
 		push_error("Invalid season value: %s" % season_changed_to)
 		return
 
-	season = season_changed_to
+	current_season = seasons[season_changed_to]
 	season_changed.emit(season)
 	
 	
+func change_month(month_index: int) -> void:
+	current_month = months[month_index]
+	
+	month_changed.emit(current_month)
+	
+	
+
+
+
 func set_hour_duration(duration: float) -> void:
 	if duration <= 0.0:
 		push_error("Hour duration must be greater than zero.")
 		return
-
+		
+		
 	hour_duration = duration
-	timer.wait_time = duration
+	_timer.wait_time = duration
 	
 
 
 
-func start_timer(should_run: bool) -> void:
-	if should_run:
-		timer.start()
+func start_timer():
+	_timer.start()
+	
+		
+func stop_timer():
+	_timer.stop()
+		
+
+
+
+func pause_time():
+	_timer.paused = true
+
+func time_resume():
+	_timer.paused =false
+	
+func skip_hours(amount : int):
+	hour = (hour + amount) % hours_in_a_day
+	
+
+
+func _advance_hour():
+	if hour == hours_in_a_day -1:
+			days_into_months +=1 
+			days_into_season +=1 
+			hour = 0
+			day_index = (day_index + 1) % days.size()
+			current_day = days[day_index]
+			
+			
+			day_changed.emit(days[day_index])
+			
 	else:
-		timer.stop()
-		
-func set_season_days(num):
-	days_in_a_season = num
+		hour +=1
+			
+	hour_changed.emit(hour)
 	
-func set_autostart(condition):
-	if condition == true:
-		timer.autostart = true
-	elif condition == false:
-		timer.autostart = false
-		
-	else:
-		push_error("invalid value, must be boolean", condition)
-		
-		
+func _advance_season():
+	if days_into_season >= days_in_a_season:
+		season_index = (season_index + 1) % seasons.size()
+		current_season = seasons[season_index]
+		season_changed.emit(seasons[season_index])
+		days_into_season= 0 
+			
 	
+			
+			
+func _advance_month():
+	if days_into_months >= current_month.days_in_month:
+		month_index = (month_index + 1) % months.size()
+		current_month = months[month_index]
+		month_changed.emit(current_month)
+	
+		
+		
+func is_clock_running():
+
+	return not _timer.is_stopped() and not _timer.paused

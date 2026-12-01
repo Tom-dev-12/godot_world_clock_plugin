@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="world_clock_plugin"
+run/main_scene="uid://oo04ukulfgp0"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]
