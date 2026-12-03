@@ -54,14 +54,20 @@ func _ready() -> void:
 		
 	if not months.is_empty():
 		current_month = months[0]
+	else:
+		current_month = null
 		
 	
 		
 	if not days.is_empty():
 		current_day = days[0]
+	else:
+		current_day = null
 		
 	if not seasons.is_empty():
 		current_season = seasons[0]
+	else:
+		current_season= null
 		
 		
 	
@@ -146,25 +152,30 @@ func skip_hours(amount : int):
 
 
 func _advance_hour():
+	
 	if hour == hours_in_a_day -1:
 			days_into_months +=1 
 			days_into_season +=1 
 			hour = 0
-			day_index = (day_index + 1) % days.size()
-			current_day = days[day_index]
-			
-			
-			day_changed.emit(days[day_index])
-			
+			if days != null:
+				day_index = (day_index + 1) % days.size()
+				current_day = days[day_index]
+				
+				
+				day_changed.emit(days[day_index])
+			else:
+				pass
+				
 	else:
 		hour +=1
 			
 	hour_changed.emit(hour)
 	
 func _advance_season():
+	if seasons == null:
+		pass
 	if days_into_season >= days_in_a_season:
 		season_index = (season_index + 1) % seasons.size()
-		current_season = seasons[season_index]
 		season_changed.emit(seasons[season_index])
 		days_into_season= 0 
 			
@@ -172,13 +183,13 @@ func _advance_season():
 			
 			
 func _advance_month():
+	if months == null:
+		pass
 	if days_into_months >= current_month.days_in_month:
 		month_index = (month_index + 1) % months.size()
-		current_month = months[month_index]
-		month_changed.emit(current_month)
+		month_changed.emit(months[month_index])
 	
 		
 		
 func is_clock_running():
-
 	return not _timer.is_stopped() and not _timer.paused

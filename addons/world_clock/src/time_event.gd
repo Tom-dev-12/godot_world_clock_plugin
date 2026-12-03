@@ -21,20 +21,34 @@ func time_event(event_hour, event_day, event_month, event_season, function: Call
 
 
 func check_hour(hour):
-
-	if hour == _hour || hour == null:
+	
+	if hour -1  == _hour:
 		return true
 		
 func check_day(day):
-	if day == _day || day == null: 
+	
+	if day is not int:
+		return true
+	
+	if day -1  == _day: 
 		return true
 		
 func check_month(month):
-	if month == _month|| month == null:
+	
+	if month is not int:
+		return true 
+		
+	if month == _month:
 		return true
 func check_season(season):
-	if season == _season || season == null:
+	
+	if season is not int:
+		return true
+	
+	if season == _season:
 		return true
 		
 func change_hour(local_hour) -> void:
 	_hour = local_hour
+	
+	

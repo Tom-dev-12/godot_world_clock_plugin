@@ -18,15 +18,24 @@ func _ready() -> void:
 
 func _on_hour_changed(hour: int) -> void:
 	print("Hour changed: ", hour)
+	time_event.time_event(3,null,null,null, test)
+	
 
 func _on_day_changed(day: Day):
 	print(day.day_name) 
+	
 
 
 func _on_season_changed(season: Season) -> void:
 	print("Season changed: ", season.season_name)
 	
-func _physics_process(_delta: float) -> void:
-	time_event.time_event(3,null,null,null, test)
+func _on_month_changed(month: Month) -> void:
+	print("Month changed: ", month.month_name)
+	print("Month index: " , month.month_index)
+	print("Days in Month: ", month.days_in_month)
+	
+	
+	
+
 	
 	
